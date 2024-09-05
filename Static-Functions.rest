@@ -1,0 +1,21 @@
+In Swift, a static function is a type of function that belongs to the type itself rather than to instances of that type. This means it can be called on the class or structure directly, without the need for an instance of that class or structure. Here's a breakdown of what this means:
+Definition:
+A static function is defined using the static keyword in a class, structure, or enumeration. For example:
+ 
+struct MathOperations {
+    static func add(_ a: Int, _ b: Int) -> Int {
+        return a + b
+    }
+}
+
+In this example, add is a static function inside the MathOperations struct.
+What Can Call a Static Function?
+	•	Direct Call on the Type: You can call a static function using the type name itself. For example: swiftCopy code  let result = MathOperations.add(3, 5)
+	•	print(result) // Output: 8 
+	•	Not Callable on Instances: You cannot call a static function on an instance of the type. For example, the following would result in an error: swiftCopy code  let mathOp = MathOperations()
+	•	let result = mathOp.add(3, 5) // Error: Static member 'add' cannot be used on instance of type 'MathOperations'  
+Why Is It So?
+Static functions belong to the type itself because they are intended to perform operations or provide functionality that is related to the type as a whole rather than any specific instance of that type. They don’t require any instance-specific data or context, so they are designed to be called at the type level.
+	•	Shared Behavior or Utility: Static functions are typically used when you need to provide shared functionality or utility that doesn’t depend on the state of any particular instance. For example, mathematical operations, utility methods, or factory methods are common use cases for static functions.
+	•	Memory Management: Static functions don’t require the creation of an object (instance), so they can be more efficient in terms of memory usage when you only need to perform operations related to the type.
+In summary, a static function in Swift is associated with the type itself, and it can be called using the type name, but not on instances. This design promotes clear separation between type-level functionality and instance-specific behavior.
